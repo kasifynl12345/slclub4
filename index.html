@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>SL Sync YouTube Video</title>
+<style>
+  body, html { margin:0; padding:0; height:100%; background:black; display:flex; justify-content:center; align-items:center; }
+  iframe { width:100%; height:100%; border:none; }
+</style>
+</head>
+<body>
+
+<!-- YouTube iframe embed met autoplay, mute en loop -->
+<iframe id="youtubePlayer" 
+    src="https://www.youtube.com/embed/Z0NIxY7svlM?start=1&autoplay=1&mute=1&loop=1&playlist=Z0NIxY7svlM" 
+    allow="autoplay; encrypted-media" allowfullscreen>
+</iframe>
+
+<script>
+  // Centrale starttijd (UNIX timestamp) voor sync (optioneel, hier 0 = nu)
+  const START_TIME = 0;
+  const now = Math.floor(Date.now() / 1000);
+  const offset = now - START_TIME;
+
+  // Sync function (placeholder, YouTube iframe embed met loop doet basis sync)
+  function syncYouTube() {
+      const player = document.getElementById('youtubePlayer');
+      // Bij eenvoudige embed met ?loop=1&playlist=VIDEO_ID wordt de video automatisch opnieuw afgespeeld
+      // Voor preciezere frame-sync kan de YouTube IFrame API gebruikt worden (optioneel)
+  }
+
+  window.onload = syncYouTube;
+</script>
+
+</body>
+</html>
